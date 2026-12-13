@@ -127,6 +127,13 @@ def assemble(salt: str) -> str:
     cut = frag.index('<div id="app"')
     head = frag[:cut].strip()
     body_html = frag[cut:]
+    # Site-only: the way back to the homepage, as on the gallery. Added here, not in private/painters/, so a content sync keeps it.
+    bar = '<header class="masthead">'
+    if body_html.count(bar) != 1:
+        sys.exit("masthead not found; cannot place the homepage link")
+    body_html = body_html.replace(bar, '<div class="site-rail"><a href="/">&larr; noahalexanderart.com</a></div>\n  ' + bar)
+    if "prefers-color-scheme: dark" in head:
+        sys.exit("styles.css has dark-mode rules; the site is light only (Noah, 12/13/2026). Remove them and rebuild.")
 
     app = (SRC / "app.js").read_text(encoding="utf-8")
     before = app
@@ -165,6 +172,9 @@ def assemble(salt: str) -> str:
 body {{ margin: 0; font-family: system-ui, sans-serif; font-size: 14px; }}
 img {{ max-width: 100%; }}
 [hidden] {{ display: none !important; }}
+.site-rail {{ display: flex; justify-content: flex-end; padding: 10px var(--gutter-r) 8px var(--gutter-l); border-bottom: 1px solid var(--rule); font: 12.5px/1.3 "IBM Plex Mono", Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }}
+.site-rail a {{ color: var(--ink-2); text-decoration: none; }}
+.site-rail a:hover, .site-rail a:focus-visible {{ color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }}
 </style>
 </head>
 <body>
