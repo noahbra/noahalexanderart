@@ -46,6 +46,12 @@ def referenced_images() -> list[str]:
     return sorted(paths)
 
 
+def key_version(salt: str) -> str:
+    """A short tag of the derived key: safe to publish, since it takes the same 600k-round guess as the page itself."""
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=base64.b64decode(salt), iterations=ITER).derive(password().encode())
+    return hmac.new(key, b"image-version", hashlib.sha256).hexdigest()[:8]
+
+
 def shim(salt: str) -> str:
     return r"""
 <script>
@@ -53,6 +59,7 @@ def shim(salt: str) -> str:
 // unlock page left in storage, as the image scrolls into view or opens in the viewer.
 (function () {
   var STORE = 'studio-key:' + %s;
+  var KEYV = %s;  // changes with the password, so a browser never reuses images locked with an old one
   var keyP = null, cache = new Map();
   function key() {
     if (keyP) return keyP;
@@ -68,7 +75,7 @@ def shim(salt: str) -> str:
     if (cache.has(path)) return cache.get(path);
     var p = (async function () {
       var k = await key();
-      var r = await fetch(path.replace(/\.webp$/, '.bin'), { cache: 'force-cache' });
+      var r = await fetch(path.replace(/\.webp$/, '.bin') + '?k=' + KEYV, { cache: 'force-cache' });
       if (!r.ok) throw new Error('http ' + r.status);
       var buf = new Uint8Array(await r.arrayBuffer());
       var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, k, buf.slice(12));
@@ -110,7 +117,7 @@ def shim(salt: str) -> str:
   });
 })();
 </script>
-""" % repr(salt)
+""" % (repr(salt), repr(key_version(salt)))
 
 
 def assemble(salt: str) -> str:
