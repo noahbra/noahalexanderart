@@ -13,26 +13,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root {
+    color-scheme: only light;  /* always light, whatever the visitor's device is set to (12/13/2026) */
     --bg: #ECE7DC; --fg: #221E1A; --muted: #6E655A; --rule: #CFC6B5;
     --frame: #F7F4EC; --frame-edge: #D9D2C2; --accent: #B8321F; --accent-ink: #FFF7F2;
     --shadow: 0 30px 60px -30px rgba(40, 28, 16, .45), 0 2px 0 rgba(255,255,255,.6) inset;
     --display: "Young Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     --body: "Karla", "Helvetica Neue", Arial, sans-serif;
     --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #1E1B18; --fg: #EDE6D8; --muted: #A89D8D; --rule: #3B342D;
-      --frame: #2A2521; --frame-edge: #3D362F; --accent: #E25A43; --accent-ink: #1E1B18;
-      --shadow: 0 40px 70px -30px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06) inset;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #1E1B18; --fg: #EDE6D8; --muted: #A89D8D; --rule: #3B342D;
-    --frame: #2A2521; --frame-edge: #3D362F; --accent: #E25A43; --accent-ink: #1E1B18;
-    --shadow: 0 40px 70px -30px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06) inset;
-    color-scheme: dark;
   }
   html, body { height: 100%; }
   body {

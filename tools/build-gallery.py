@@ -125,9 +125,7 @@ TEMPLATE = r"""<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  :root { --bg:#ECE7DC; --fg:#221E1A; --muted:#6E655A; --rule:#CFC6B5; --frame:#F7F4EC; --frame-edge:#D9D2C2; --accent:#B8321F; --shadow:0 24px 50px -30px rgba(40,28,16,.45), 0 2px 0 rgba(255,255,255,.6) inset; --display:"Young Serif",Georgia,serif; --body:"Karla","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",Menlo,monospace; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1E1B18; --fg:#EDE6D8; --muted:#A89D8D; --rule:#3B342D; --frame:#2A2521; --frame-edge:#3D362F; --accent:#E25A43; --shadow:0 30px 60px -30px rgba(0,0,0,.8); color-scheme:dark; } }
-  :root[data-theme="dark"] { --bg:#1E1B18; --fg:#EDE6D8; --muted:#A89D8D; --rule:#3B342D; --frame:#2A2521; --frame-edge:#3D362F; --accent:#E25A43; --shadow:0 30px 60px -30px rgba(0,0,0,.8); color-scheme:dark; }
+  :root { color-scheme: only light; --bg:#ECE7DC; --fg:#221E1A; --muted:#6E655A; --rule:#CFC6B5; --frame:#F7F4EC; --frame-edge:#D9D2C2; --accent:#B8321F; --shadow:0 24px 50px -30px rgba(40,28,16,.45), 0 2px 0 rgba(255,255,255,.6) inset; --display:"Young Serif",Georgia,serif; --body:"Karla","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",Menlo,monospace; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--body); font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:1240px; margin:0 auto; padding:28px max(20px, env(safe-area-inset-right)) 80px max(20px, env(safe-area-inset-left)); }

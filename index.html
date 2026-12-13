@@ -17,6 +17,7 @@
 <style>
   /* Layout: a gessoed linen wall. Text column on the left reads like a wall label; on the right a stretched canvas paints itself, one bristle stroke at a time, from a seed the visitor can change. */
   :root {
+    color-scheme: only light;  /* always light, whatever the visitor's device is set to (12/13/2026) */
     --bg: #ECE7DC;          /* primed linen */
     --fg: #221E1A;          /* ivory black */
     --muted: #6E655A;       /* raw umber wash */
@@ -31,36 +32,6 @@
     --display: "Young Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     --body: "Karla", "Helvetica Neue", Arial, sans-serif;
     --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #1E1B18;
-      --fg: #EDE6D8;
-      --muted: #A89D8D;
-      --rule: #3B342D;
-      --frame: #2A2521;
-      --frame-edge: #3D362F;
-      --accent: #E25A43;
-      --accent-ink: #1E1B18;
-      --shadow: 0 40px 70px -30px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06) inset;
-      --grain-blend: screen;
-      --grain-opacity: .18;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #1E1B18;
-    --fg: #EDE6D8;
-    --muted: #A89D8D;
-    --rule: #3B342D;
-    --frame: #2A2521;
-    --frame-edge: #3D362F;
-    --accent: #E25A43;
-    --accent-ink: #1E1B18;
-    --shadow: 0 40px 70px -30px rgba(0,0,0,.8), 0 1px 0 rgba(255,255,255,.06) inset;
-    --grain-blend: screen;
-    --grain-opacity: .18;
-    color-scheme: dark;
   }
 
   html, body { height: 100%; }
