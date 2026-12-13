@@ -6,12 +6,12 @@ Source (plaintext, gitignored): private/painters/
 Output (committed):             studio/painters/index.html  (unlock shell + ciphertext)
                                 studio/painters/img/**/*.bin (one encrypted WebP each)
 
-The page shares the Studio password and salt (private/PASSWORD.txt, private/salt.b64),
-so one unlock on /studio/ opens it. Every reproduction is encrypted with the same key
+Since 12/13/2026 the page has its own password and salt (private/PAINTERS-PASSWORD.txt,
+private/painters-salt.b64): neither the Studio nor the gallery password opens it. Every reproduction is encrypted with the same key
 and decrypted in the browser as it scrolls into view. Nonces are deterministic (HMAC of
 the plaintext), so an unchanged image or page re-encrypts to identical bytes.
 
-Usage: python3 tools/build-painters.py          (password from private/PASSWORD.txt or STUDIO_PASSWORD)
+Usage: python3 tools/build-painters.py          (password from private/PAINTERS-PASSWORD.txt or PAINTERS_PASSWORD)
 """
 import base64, hashlib, hmac, os, re, subprocess, sys
 from pathlib import Path
@@ -29,14 +29,14 @@ BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAA
 
 
 def password() -> str:
-    pw = os.environ.get("STUDIO_PASSWORD") or (ROOT / "private" / "PASSWORD.txt").read_text().strip()
+    pw = os.environ.get("PAINTERS_PASSWORD") or (ROOT / "private" / "PAINTERS-PASSWORD.txt").read_text().strip()
     if not pw:
-        sys.exit("no password: set STUDIO_PASSWORD or fill private/PASSWORD.txt")
+        sys.exit("no password: set PAINTERS_PASSWORD or fill private/PAINTERS-PASSWORD.txt")
     return pw
 
 
 def salt_b64() -> str:
-    return (ROOT / "private" / "salt.b64").read_text().strip()
+    return (ROOT / "private" / "painters-salt.b64").read_text().strip()
 
 
 def referenced_images() -> list[str]:
@@ -199,7 +199,7 @@ def main() -> None:
     build = SRC / "build.html"
     build.write_text(assemble(salt), encoding="utf-8")
     subprocess.run([sys.executable, str(ROOT / "tools" / "lock.py"), "--source", str(build), "--output", str(OUT / "index.html"),
-                    "--title", "The Painter's Hand", "--password", pw], check=True)
+                    "--salt-file", str(ROOT / "private" / "painters-salt.b64"), "--title", "The Painter's Hand", "--password", pw], check=True)
     print(f"painters: {len(refs)} images encrypted ({total:,} bytes), {len(stale)} stale removed, page {build.stat().st_size:,} bytes plaintext")
 
 
